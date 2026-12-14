@@ -1,4 +1,4 @@
-# Driftline — One River, Five Pools
+# Moonwell — Fish the Flooded Clock Tower
 
 [![make.fun](https://make.fun/badge/best-fishing-game-20261213-1200.svg)](https://make.fun/bounty/best-fishing-game-20261213-1200)
 [![rank](https://make.fun/badge/best-fishing-game-20261213-1200/dankurniaone/best-fishing-game-20261213-1200/rank.svg)](https://make.fun/bounty/best-fishing-game-20261213-1200)
@@ -6,33 +6,31 @@
 
 [Bounty page](https://make.fun/bounty/best-fishing-game-20261213-1200)
 
-A fly fishing day on one river, 06:00 to last light. Five pools fish
-differently, from Heron Riffle's shallow runs to the white water at
-Salmon Stairs, and walking between them costs daylight. What hatches
-changes by the hour, midges at dawn to the spinner fall at dusk, and
-the fish check your fly against it. Cast to a rise ring, then mend the
-line so the fly drifts drag-free through three current seams. A
-dragging fly gets refused, nose up and gone. Strike on the rise, work
-the tension, ease off when the fish jumps, and net it close.
+The clock tower flooded to the belfry, and something moved in. You fish
+from the platform at the top, straight down sixty metres of drowned
+stone: the Sunlit Steps, the Bell Gallery, the Gearworks, and the
+Moonwell Deep, where the water goes dark and the eels carry their own
+light. The tower clock is your timer. When the moon sets, the night is
+graded against a 260-coin quota.
 
-Six species live in the river, rainbow and brown trout, grayling with
-its sail fin, char, salmon and pike. Keep a fish to sell it or release
-it for river credit. Coins buy a longer rod, chest waders, a wider net
-and a box of foam beetles. Land a fish in each pool to stamp the river
-passport. 900 points fills it.
+The catch is the trip back. The lure sinks past turning gears, and
+whatever you hook has to come up past the same gears on a line that
+sings when it is about to snap. Deep fish pay the rent and fight like
+it. Shallow fish are safe, small, and not enough.
 
 ## How to play
 
-- Mouse aims at a rise ring. Hold Space or the mouse to charge the
-  cast, release to throw. Watch the wind flag.
-- Keys 1–6 pick a fly. The gold HATCH tag marks what is hatching.
-- During the drift, mend with A/D or a click. The drag meter tells
-  you when the current starts pulling your fly.
-- Press Space the moment the fish rises.
-- In the fight, hold Space to reel. Let go when it jumps, steer with
-  A/D against the run, press N for the net when it is close and tired.
-- Q W E R T walk between pools. B opens the passport map, day log
-  and tackle shop. P pauses, M mutes, R starts another day at dusk.
+- A/D or the mouse aims the drop. SPACE drops the lure.
+- Steer with A/D on the way down. Gears cut the line.
+- SPACE again to strike when a fish is inside the glowing ring.
+- Hold SPACE to reel up. Ease off when the fish pulls, or the
+  tension meter fills and the line snaps. Steer clear of the gears.
+- Q pings sonar, three seconds of clear sight through the murk.
+- At the surface, keys 1–3 fit upgrades: braided line, a glow lure
+  with a wider bite ring, a brass winch.
+- Five species, one per layer and a rare Clockwork Koi in the deep.
+  Every catch lands in the night log with its size and price.
+- M mutes. SPACE or R fishes another night after grading.
 
 ## Run it
 
@@ -44,10 +42,10 @@ python3 -m http.server -d game 8080
 # then open http://localhost:8080
 ```
 
-Add `?seed=42` for a different day. The rules also run headless:
+Add `?seed=42` for a different night. The rules also run headless:
 
 ```sh
-node game/src/selftest.js   # an autopilot fishes 40 whole days
+node game/src/selftest.js   # an autopilot fishes 40 whole nights
 ```
 
 Hand the entry in with Node 22:
@@ -60,13 +58,10 @@ That copies `game/` and `screenshots/` to `out/` and writes `out/dossier.json`.
 
 ## Layout
 
-- `game/src/river-data.js` — five pools, the hatch clock, flies, species, gear.
-- `game/src/drift-rules.js` — pure rules: casting, drag, refusals, the fight, the autopilot.
-- `game/src/trout-art.js` — every species drawn from its numbers, plus the angler.
-- `game/src/river-scene.js` — sky by the hour, hills, landmarks, three current seams.
-- `game/src/panels.js` — top bar, fly box, passport map, log, shop, catch card.
-- `game/src/sound.js` — synthesized WebAudio river, cast, rise and reel.
-- `game/src/main.js` — the state machine and input.
+- `game/src/deep-data.js` — the shaft, four layers, species, gears, upgrades.
+- `game/src/deep-rules.js` — pure simulation: drop, strike, reel, tension, autopilot.
+- `game/src/deep-art.js` — five fish silhouettes, gears, bells, drawn in code.
+- `game/src/main.js` — canvas scene, HUD, log, shop, input, sound.
 - `game/src/selftest.js` — the headless autopilot check.
 - `vendor/makefun-game.ts` — the kit library, copied unchanged.
 - `main.ts` — the hand-in program.

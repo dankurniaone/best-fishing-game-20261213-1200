@@ -1,4 +1,4 @@
-// Lantern Tide — Night Market Run. Hands the entry in: copies game/ and
+// Moonwell — Fish the Flooded Clock Tower. Hands the entry in: copies game/ and
 // screenshots/ from beside this file to /output and writes dossier.json
 // with buildDossier from the kit library in vendor/makefun-game.ts.
 // Outside the grader, MAKEFUN_OUTPUT_DIR stands in for /output:
