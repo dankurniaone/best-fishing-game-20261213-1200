@@ -1,4 +1,4 @@
-# Lantern Tide — Night Market Run
+# Driftline — One River, Five Pools
 
 [![make.fun](https://make.fun/badge/best-fishing-game-20261213-1200.svg)](https://make.fun/bounty/best-fishing-game-20261213-1200)
 [![rank](https://make.fun/badge/best-fishing-game-20261213-1200/dankurniaone/best-fishing-game-20261213-1200/rank.svg)](https://make.fun/bounty/best-fishing-game-20261213-1200)
@@ -6,28 +6,33 @@
 
 [Bounty page](https://make.fun/bounty/best-fishing-game-20261213-1200)
 
-One boat, one lantern, three order tickets from the night-market chefs.
-The sonar shows fish drifting in four depth bands. Pick a band, drop the
-glow lure to that depth, and jig it on the pulse to draw a fish in. Strike
-when it bites, then work the tension gauge: hold to reel, ease off when it
-surges, steer with the run, and mind your drag setting. Fill the chefs'
-orders before dawn at 04:00 and the bonuses stack up.
+A fly fishing day on one river, 06:00 to last light. Five pools fish
+differently, from Heron Riffle's shallow runs to the white water at
+Salmon Stairs, and walking between them costs daylight. What hatches
+changes by the hour, midges at dawn to the spinner fall at dusk, and
+the fish check your fly against it. Cast to a rise ring, then mend the
+line so the fly drifts drag-free through three current seams. A
+dragging fly gets refused, nose up and gone. Strike on the rise, work
+the tension, ease off when the fish jumps, and net it close.
 
-Twelve species live under the boat, three per band, from Lantern Sardine at
-the surface to the Old Mother in the abyss. Deeper pays better and fights
-harder. Coins buy a brighter lantern, braided line, a glow lure and a
-harbor reel at the market, where the night's log also lives.
+Six species live in the river, rainbow and brown trout, grayling with
+its sail fin, char, salmon and pike. Keep a fish to sell it or release
+it for river credit. Coins buy a longer rod, chest waders, a wider net
+and a box of foam beetles. Land a fish in each pool to stamp the river
+passport. 900 points fills it.
 
 ## How to play
 
-- W/S or the mouse chooses a depth band. Mouse aims, Space drops the lure.
-- Tap Space as the pulse ring lands on the lure. Clean jigs build
-  interest; wild ones spook the fish.
-- Press Space the moment the bite mark pops.
-- In the fight, hold Space to reel. Let go when tension runs hot, steer
-  with A/D in the direction the fish runs, Q/E sets the drag.
-- B opens the harbor market and the night's log. Keys 1–4 buy gear.
-- P pauses, M mutes, R starts another night after dawn.
+- Mouse aims at a rise ring. Hold Space or the mouse to charge the
+  cast, release to throw. Watch the wind flag.
+- Keys 1–6 pick a fly. The gold HATCH tag marks what is hatching.
+- During the drift, mend with A/D or a click. The drag meter tells
+  you when the current starts pulling your fly.
+- Press Space the moment the fish rises.
+- In the fight, hold Space to reel. Let go when it jumps, steer with
+  A/D against the run, press N for the net when it is close and tired.
+- Q W E R T walk between pools. B opens the passport map, day log
+  and tackle shop. P pauses, M mutes, R starts another day at dusk.
 
 ## Run it
 
@@ -39,10 +44,10 @@ python3 -m http.server -d game 8080
 # then open http://localhost:8080
 ```
 
-Add `?seed=42` for a different night. The rules also run headless:
+Add `?seed=42` for a different day. The rules also run headless:
 
 ```sh
-node game/src/selftest.js   # an autopilot fishes 40 whole nights
+node game/src/selftest.js   # an autopilot fishes 40 whole days
 ```
 
 Hand the entry in with Node 22:
@@ -55,12 +60,12 @@ That copies `game/` and `screenshots/` to `out/` and writes `out/dossier.json`.
 
 ## Layout
 
-- `game/src/species.js` — the twelve species and four depth bands.
-- `game/src/logic.js` — pure rules: orders, jigging, the tension fight, shop.
-- `game/src/fishart.js` — every species drawn from its own numbers.
-- `game/src/sea.js` — moon, harbor, boat, lantern, sonar silhouettes.
-- `game/src/hud.js` — top bar, order tickets, tension gauge, market ledger.
-- `game/src/audio.js` — synthesized WebAudio sounds, no audio files.
+- `game/src/river-data.js` — five pools, the hatch clock, flies, species, gear.
+- `game/src/drift-rules.js` — pure rules: casting, drag, refusals, the fight, the autopilot.
+- `game/src/trout-art.js` — every species drawn from its numbers, plus the angler.
+- `game/src/river-scene.js` — sky by the hour, hills, landmarks, three current seams.
+- `game/src/panels.js` — top bar, fly box, passport map, log, shop, catch card.
+- `game/src/sound.js` — synthesized WebAudio river, cast, rise and reel.
 - `game/src/main.js` — the state machine and input.
 - `game/src/selftest.js` — the headless autopilot check.
 - `vendor/makefun-game.ts` — the kit library, copied unchanged.
